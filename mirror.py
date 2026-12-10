@@ -26,7 +26,7 @@ import urllib.request
 RECORDS = "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records"
 FILES = "https://firefox-settings-attachments.cdn.mozilla.net/"
 # The list gives each file at the repository's old address, which GitHub forwards to
-# OnCrumpet/store-language-packs: Bilby 0.5.0 and older take a pack only from there,
+# OnCrumpet/Crumpet-Store-Language-Packs: Bilby 0.5.0 and older take a pack only from there,
 # and Bilby 0.5.1 and Crumpet Store take either.
 REPOSITORY = "AndrewGBest/bilby-language-packs"
 # Crumpet Store's languages other than English, as Mozilla names them. Chinese is written

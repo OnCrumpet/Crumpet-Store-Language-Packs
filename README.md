@@ -1,6 +1,6 @@
 # Language packs for Crumpet Store
 
-[Crumpet Store](https://github.com/OnCrumpet/store) can translate what people wrote about an
+[Crumpet Store](https://github.com/OnCrumpet/Crumpet-Store) can translate what people wrote about an
 app into your language. It does that on your device: no part of a review is sent
 anywhere to be translated. What it needs for it is a "language pack" for each
 direction between English and another language, which it fetches from here the first
