@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Copy Mozilla's translation models for Bilby's languages, and describe the copies.
+"""Copy Mozilla's translation models for Crumpet Store's languages, and describe the copies.
 
     python3 mirror.py OUT_DIR TAG
 
 Reads Mozilla's public list of the models Firefox's translator uses (its Remote
-Settings collection `translations-models-v2`), takes for each of Bilby's languages
+Settings collection `translations-models-v2`), takes for each of Crumpet Store's languages
 the newest released model in each direction with English, fetches every file, and
 checks it against the checksum Mozilla publishes for it: as fetched (compressed) and
 as unpacked. What is written to OUT_DIR is the files, each named
@@ -25,11 +25,14 @@ import urllib.request
 
 RECORDS = "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records"
 FILES = "https://firefox-settings-attachments.cdn.mozilla.net/"
+# The list gives each file at the repository's old address, which GitHub forwards to
+# OnCrumpet/store-language-packs: Bilby 0.5.0 and older take a pack only from there,
+# and Bilby 0.5.1 and Crumpet Store take either.
 REPOSITORY = "AndrewGBest/bilby-language-packs"
-# Bilby's languages other than English, as Mozilla names them. Chinese is written
-# two ways; Bilby's own Chinese is the simplified one.
+# Crumpet Store's languages other than English, as Mozilla names them. Chinese is written
+# two ways; Crumpet Store's own Chinese is the simplified one.
 LANGUAGES = ["es", "fr", "de", "pt", "it", "ru", "zh-Hans", "ja", "ko", "hi", "ar"]
-# The generation of model files Bilby's engine reads.
+# The generation of model files Crumpet Fetch reads.
 MAJOR = 3
 KINDS = {"model", "vocab", "srcvocab", "trgvocab", "lex"}
 # What Mozilla writes on a model that everyone is given, or everyone on one kind of device.
@@ -39,7 +42,7 @@ PREFERRED = ["base-memory", "tiny", "base"]
 
 
 def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "bilby-language-packs mirror"})
+    request = urllib.request.Request(url, headers={"User-Agent": "store-language-packs mirror"})
     with urllib.request.urlopen(request, timeout=120) as answer:
         return answer.read()
 
@@ -70,7 +73,7 @@ def main():
             newest = max(version_of(r) for r in ours)
             ours = [r for r in ours if version_of(r) == newest]
             # Where Mozilla has two builds of that version (a larger one for
-            # computers, a smaller for phones), the smaller: Bilby translates a few
+            # computers, a smaller for phones), the smaller: Crumpet Store translates a few
             # sentences at a time, on whatever the device is.
             build = min({r["architecture"] for r in ours}, key=lambda a: PREFERRED.index(a) if a in PREFERRED else 99)
             ours = sorted((r for r in ours if r["architecture"] == build), key=lambda r: r["name"])

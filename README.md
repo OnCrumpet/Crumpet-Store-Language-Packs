@@ -1,6 +1,6 @@
-# Language packs for Bilby
+# Language packs for Crumpet Store
 
-[Bilby](https://github.com/AndrewGBest/Bilby) can translate what people wrote about an
+[Crumpet Store](https://github.com/OnCrumpet/store) can translate what people wrote about an
 app into your language. It does that on your device: no part of a review is sent
 anywhere to be translated. What it needs for it is a "language pack" for each
 direction between English and another language, which it fetches from here the first
@@ -19,8 +19,8 @@ fetched and as unpacked, before it is put here.
 - The files are attached to this repository's [releases](../../releases), each named
   `<from>-<to>.<Mozilla's name>.zst` (Zstandard-compressed, as Mozilla serves them).
 - [`index.json`](../../blob/published/index.json), on the `published` branch, is the
-  list Bilby reads: each pack, its files, their sizes and SHA-256 checksums (as
-  fetched and as unpacked) and where each is. Bilby checks both checksums of every
+  list Crumpet Store reads: each pack, its files, their sizes and SHA-256 checksums (as
+  fetched and as unpacked) and where each is. Crumpet Store checks both checksums of every
   file before it uses a pack.
 
 Languages: Spanish, French, German, Portuguese, Italian, Russian, Chinese
@@ -33,7 +33,7 @@ translation between two of them goes through English, with two packs. A pack is 
 `python3 mirror.py OUT_DIR TAG` reads Mozilla's public list of models, takes the newest
 released model for each direction, fetches and checks every file, and writes
 `index.json` for a release named `TAG`. The files are then attached to that release and
-`index.json` is put on the `published` branch. Older releases stay, so a copy of Bilby
+`index.json` is put on the `published` branch. Older releases stay, so a copy of Crumpet Store
 that read an older list can still fetch what it names.
 
 ## Not affiliated
